@@ -1,11 +1,31 @@
 {
   "name": "ganit-path",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "A maths course from Std 8 algebra to the maths behind ML and deep learning",
+  "description": "A free, open maths course from Std 8 algebra to the maths behind ML and deep learning",
   "scripts": {
-    "start": "npx --yes serve .",
-    "test": "node tests/generators.js && node tests/maths.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
-  "devDependencies": { "katex": "0.16.9" }
+  "dependencies": {
+    "@fontsource/figtree": "^6.0.0",
+    "@fontsource/gabarito": "^6.0.0",
+    "katex": "^0.19.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ts-fsrs": "^5.4.2",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
 }
