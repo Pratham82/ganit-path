@@ -12,7 +12,7 @@ import { QuestionCard, type Dealt } from './QuestionCard';
 type Item = Dealt & { kind: 'review' | 'learn' | 'extra'; lesson: boolean };
 
 export function DailySession() {
-  const { progress: p, ready, answer, see, set } = useProgress();
+  const { progress: p, ready, owner, answer, see, set } = useProgress();
   const [item, setItem] = useState<Item | null>(null);
   const [extra, setExtra] = useState(false);
   const desk = useRef<HTMLDivElement>(null);
@@ -27,7 +27,7 @@ export function DailySession() {
   useEffect(() => {
     if (!ready) return;
     if (useProgress.getState().progress.days[dayKey(new Date())]?.done) setItem(null); else advance();
-  }, [ready, advance, p.settings.focus, p.settings.target]);
+  }, [ready, owner, advance, p.settings.focus, p.settings.target]);
   if (!ready) return <Loading />;
 
   const answered = day?.answered ?? 0, finished = !!day?.done && !extra;

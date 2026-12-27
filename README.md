@@ -21,7 +21,18 @@ npm run typecheck
 npm run build
 ```
 
-There is no server or database. Every page is static, and progress stays in the browser. You can download it as a backup and restore it elsewhere.
+Every page is static. Progress stays in the browser until you sign in with Google, and then syncs between devices through Supabase.
+
+## Sign-in and sync
+
+All my small apps share one Supabase project (`personal-apps`) and one Google login (`Personal web apps`, in the Google Cloud project `personal-apps-519008`). Each app has its own rows in one table, keyed by person and app id. Row level security lets people reach only their own rows.
+
+- `.env` holds three public values. There is no secret anywhere: Google's button returns a signed token, and Supabase checks it.
+- To run the app on a new address, add it to the Google client's authorised JavaScript origins.
+- The table is in `supabase/migrations`.
+- Remove the values from `.env` and the app works without accounts.
+
+Two devices can work offline and sync later. Changes are merged against the last synced copy, so answers given on both are counted once each.
 
 ## How the code is organised
 
@@ -32,14 +43,16 @@ There is no server or database. Every page is static, and progress stays in the 
 | `curriculum` | The course: one file per module in `topics/`, question helpers in `lib/`, the prerequisite graph, and how much each topic practises the ones under it |
 | `grading` | Reads typed maths and marks it |
 | `scheduler` | Pure functions: what an answer changes, what to ask next, quizzes, placement |
-| `progress` | The saved state, its Zustand store and backups |
+| `progress` | The saved state, its Zustand store, merging and backups |
+| `cloud` | Google sign-in, the shared table and the sync loop. The same in every app except for the id in `config.ts` |
+| `account` | Ties `cloud` to this app's progress, and the account page |
 | `lesson` | Lesson layout and maths rendering, on the server or in the browser |
 | `practice` | The question card and the sessions that use it |
 | `map` | Module pages and the skill map |
 | `insights` | The progress page |
 | `ui` | Shell and small shared parts |
 
-`curriculum`, `grading` and `scheduler` don't use React, so they can be tested and reused on their own. To save progress somewhere else, replace the `storage` object in `progress/store.ts`.
+`curriculum`, `grading` and `scheduler` don't use React, so they can be tested and reused on their own. To reuse sign-in and sync in another app, copy `cloud`, change its app id and write a `merge` function.
 
 ## Add a topic
 
