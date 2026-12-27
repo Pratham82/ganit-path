@@ -1,0 +1,11 @@
+{
+  "name": "ganit-path",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A maths course from Std 8 algebra to the maths behind ML and deep learning",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node tests/generators.js && node tests/maths.js"
+  },
+  "devDependencies": { "katex": "0.16.9" }
+}
