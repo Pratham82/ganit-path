@@ -21,6 +21,8 @@ export interface QuizResult { at: number; right: number; total: number }
 export interface Settings { goal: number; focus: 'both' | 'core' | 'ml'; target: string | null }
 export interface Progress {
   version: 2;
+  /** When progress was last erased or restored from a backup. Newer beats older when devices sync. */
+  resetAt: number;
   topics: Record<string, TopicProgress>;
   days: Record<string, DayLog>;
   mistakes: Mistake[];
@@ -31,4 +33,4 @@ export interface Progress {
   settings: Settings;
 }
 export const emptyTopic = (): TopicProgress => ({ score: 0, passed: false, due: '', card: null, answered: 0, right: 0, misses: 0, seen: false, updated: 0 });
-export const emptyProgress = (): Progress => ({ version: 2, topics: {}, days: {}, mistakes: [], quizzes: [], sinceQuiz: 0, placed: false, settings: { goal: 10, focus: 'both', target: null } });
+export const emptyProgress = (): Progress => ({ version: 2, resetAt: 0, topics: {}, days: {}, mistakes: [], quizzes: [], sinceQuiz: 0, placed: false, settings: { goal: 10, focus: 'both', target: null } });

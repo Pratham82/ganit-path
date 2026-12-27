@@ -19,6 +19,7 @@ export function cleanProgress(raw: unknown): Progress {
   out.mistakes = arr(r.mistakes).map(obj).filter((m) => findTopic(String(m.topic))).map((m) => ({ topic: String(m.topic), gen: num(m.gen), seed: num(m.seed), at: num(m.at) })).slice(0, 100);
   out.quizzes = arr(r.quizzes).map(obj).map((q) => ({ at: num(q.at), right: num(q.right), total: num(q.total) }));
   out.sinceQuiz = num(r.sinceQuiz);
+  out.resetAt = num(r.resetAt);
   out.placed = !!r.placed;
   out.settings = {
     goal: [5, 10, 20].includes(Number(set.goal)) ? Number(set.goal) : 10,
